@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 200" role="img" aria-labelledby="title">
+  <title id="title">Delivery drones seen from below, dropping packages toward the viewer</title>
+
+  <!--
+    Viewer is on the ground looking up. 10 s loop: drone A crosses left to
+    right, drone B right to left (half a cycle later). Each hovers, releases
+    its parcel, and the parcel falls toward the viewer, growing until it
+    "lands" on the screen with a small bounce, then fades.
+    Ink colour follows the viewer's light/dark preference.
+  -->
+
+  <style>
+    svg { fill: #1f2328; color: #1f2328; }
+    @media (prefers-color-scheme: dark) { svg { fill: #e6edf3; color: #e6edf3; } }
+  </style>
+
+  <defs>
+    <!-- propeller seen from below: faint disc + two solid blades -->
+    <g id="prop-cw">
+      <circle r="30" opacity="0.08"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.2s" repeatCount="indefinite"/>
+        <path d="M0 -3 Q14 -5 30 -1 Q31 0 30 1 Q14 3 0 3 Z"/>
+        <path d="M0 -3 Q14 -5 30 -1 Q31 0 30 1 Q14 3 0 3 Z" transform="rotate(180)"/>
+      </g>
+      <circle r="6"/>
+    </g>
+    <g id="prop-ccw">
+      <circle r="30" opacity="0.08"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="0.2s" repeatCount="indefinite"/>
+        <path d="M0 3 Q14 5 30 1 Q31 0 30 -1 Q14 -3 0 -3 Z"/>
+        <path d="M0 3 Q14 5 30 1 Q31 0 30 -1 Q14 -3 0 -3 Z" transform="rotate(180)"/>
+      </g>
+      <circle r="6"/>
+    </g>
+
+    <!-- parcel seen from below, centred -->
+    <g id="parcel">
+      <rect x="-17" y="-17" width="34" height="34" rx="3" fill="#c8935a"/>
+      <rect x="-3" y="-17" width="6" height="34" fill="#dfb27c"/>
+      <rect x="6" y="5" width="8" height="6" rx="1" fill="#f6f8fa"/>
+      <rect x="7.5" y="7" width="5" height="0.8" fill="#8b949e"/>
+      <rect x="7.5" y="8.8" width="3.5" height="0.8" fill="#8b949e"/>
+    </g>
+
+    <!-- simple quadcopter seen from below, nose pointing +x -->
+    <g id="drone">
+      <use href="#prop-cw"  xlink:href="#prop-cw"  x="54"  y="-54"/>
+      <use href="#prop-cw"  xlink:href="#prop-cw"  x="-54" y="54"/>
+      <use href="#prop-ccw" xlink:href="#prop-ccw" x="-54" y="-54"/>
+      <use href="#prop-ccw" xlink:href="#prop-ccw" x="54"  y="54"/>
+      <path d="M54 -54 L-54 54 M-54 -54 L54 54" stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <rect x="-42" y="-26" width="84" height="52" rx="22"/>
+      <circle cx="54" cy="-54" r="9"/>
+      <circle cx="54" cy="54" r="9"/>
+      <circle cx="-54" cy="-54" r="9"/>
+      <circle cx="-54" cy="54" r="9"/>
+      <circle cx="56" cy="-56" r="2.6" fill="#f85149"/>
+      <circle cx="56" cy="56" r="2.6" fill="#3fb950"/>
+    </g>
+  </defs>
+
+  <!-- ===== Drone A: left to right, drops at x=300 ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="-150 100; 300 100; 300 100; 950 100; 950 100"
+      keyTimes="0; 0.17; 0.31; 0.46; 1" calcMode="spline"
+      keySplines="0.2 0 0.3 1; 0 0 1 1; 0.55 0 0.9 0.6; 0 0 1 1"
+      dur="10s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="1; 1.015; 1; 0.985; 1" dur="2.4s" repeatCount="indefinite"/>
+      <use href="#drone" xlink:href="#drone"/>
+      <g>
+        <animate attributeName="visibility" values="visible; hidden" keyTimes="0; 0.22" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+        <use href="#parcel" xlink:href="#parcel"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== Drone B: right to left, drops at x=500 ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      values="950 100; 500 100; 500 100; -150 100; -150 100"
+      keyTimes="0; 0.17; 0.31; 0.46; 1" calcMode="spline"
+      keySplines="0.2 0 0.3 1; 0 0 1 1; 0.55 0 0.9 0.6; 0 0 1 1"
+      dur="10s" begin="-5s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="1; 0.985; 1; 1.015; 1" dur="2.6s" repeatCount="indefinite"/>
+      <use href="#drone" xlink:href="#drone" transform="scale(-1 1)"/>
+      <g>
+        <animate attributeName="visibility" values="visible; hidden" keyTimes="0; 0.22" calcMode="discrete" dur="10s" begin="-5s" repeatCount="indefinite"/>
+        <use href="#parcel" xlink:href="#parcel"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== Falling parcels (in front of everything: closest to viewer) ===== -->
+  <g transform="translate(300 100)" opacity="0">
+    <animate attributeName="opacity" values="0; 0; 1; 1; 0; 0" keyTimes="0; 0.2199; 0.22; 0.52; 0.56; 1" dur="10s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0; 0; 16; 16" keyTimes="0; 0.22; 0.33; 1" calcMode="spline" keySplines="0 0 1 1; 0.5 0 1 1; 0 0 1 1" dur="10s" repeatCount="indefinite"/>
+      <g>
+        <animateTransform attributeName="transform" type="scale"
+          values="1; 1; 2.7; 2.45; 2.6; 2.6; 2.6"
+          keyTimes="0; 0.22; 0.33; 0.345; 0.36; 0.56; 1" calcMode="spline"
+          keySplines="0 0 1 1; 0.6 0 1 1; 0.2 0 0.4 1; 0.4 0 0.6 1; 0 0 1 1; 0 0 1 1"
+          dur="10s" repeatCount="indefinite"/>
+        <use href="#parcel" xlink:href="#parcel"/>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(500 100)" opacity="0">
+    <animate attributeName="opacity" values="0; 0; 1; 1; 0; 0" keyTimes="0; 0.2199; 0.22; 0.52; 0.56; 1" dur="10s" begin="-5s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0; 0; -16; -16" keyTimes="0; 0.22; 0.33; 1" calcMode="spline" keySplines="0 0 1 1; 0.5 0 1 1; 0 0 1 1" dur="10s" begin="-5s" repeatCount="indefinite"/>
+      <g>
+        <animateTransform attributeName="transform" type="scale"
+          values="1; 1; 2.7; 2.45; 2.6; 2.6; 2.6"
+          keyTimes="0; 0.22; 0.33; 0.345; 0.36; 0.56; 1" calcMode="spline"
+          keySplines="0 0 1 1; 0.6 0 1 1; 0.2 0 0.4 1; 0.4 0 0.6 1; 0 0 1 1; 0 0 1 1"
+          dur="10s" begin="-5s" repeatCount="indefinite"/>
+        <use href="#parcel" xlink:href="#parcel"/>
+      </g>
+    </g>
+  </g>
+</svg>
